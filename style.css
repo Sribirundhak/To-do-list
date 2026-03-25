@@ -1,0 +1,249 @@
+:root {
+  --primary: #7a4545;
+  --primary-light: #a35c5c;
+  --danger: #c94f4f;
+  --gray: #593636;
+  --gray-light: #999;
+
+  /* Theme colors */
+  --text: #222;
+  --card: #ffffff;
+}
+
+/* MAIN BODY */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: url(./bg.jpg) no-repeat center/cover;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* CONTAINER */
+.container {
+  backdrop-filter: blur(10px); 
+  background: rgba(255, 255, 255, 0.15); /* More visible transparent */
+  width: 100%;
+  max-width: 500px;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.container:hover {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* TITLE */
+h1 {
+  color: var(--primary);
+  text-align: center;
+  padding: 10px 0 25px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  font-size: 2.25rem;
+}
+
+/* INPUT AREA */
+.input-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+input[type="text"] {
+  background: rgba(255, 255, 255, 0.3);
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 16px;
+  color: var(--text);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 8px var(--primary-light);
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* BUTTONS */
+button {
+  background: var(--primary);
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button.add-btn:hover {
+  background-color: var(--primary-light);
+  transform: scale(1.05);
+}
+
+button.add-btn i {
+  font-size: 1.2rem;
+}
+
+/* TASK LIST */
+ul {
+  list-style: none;
+  padding: 0;
+
+}
+
+li {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  margin-bottom: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+li:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+/* TASK CONTENT */
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: box-shadow 0.3s ease;
+  flex: 1;
+}
+
+.task-left:hover {
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+}
+
+/* CHECKBOX */
+.task-left input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  border-radius: 6px;
+}
+
+.task-left input[type="checkbox"]:checked {
+  transform: scale(1.2);
+}
+
+/* TASK TEXT */
+.task-left span {
+  flex: 1;
+  font-size: 16px;
+  word-wrap: break-word;
+  color: var(--text);
+  user-select: none;
+}
+
+/* COMPLETED TASK */
+.completed {
+  text-decoration: line-through;
+  color: var(--gray);
+  opacity: 0.7;
+}
+
+/* ACTION BUTTONS */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button {
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.edit-btn {
+  background: var(--primary-light);
+  color: white;
+}
+
+.edit-btn:hover {
+  background: var(--primary);
+}
+
+.delete-btn {
+  background: var(--danger);
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #b84040;
+}
+
+/* Icons inside buttons */
+.edit-btn i,
+.delete-btn i {
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+/* PROGRESS BOX */
+.progress-box {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  padding: 15px 20px;
+  border-radius: 16px;
+  color: white;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 20px rgba(163, 92, 92, 0.5);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Progress text layout */
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Progress bar container */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Progress fill */
+#progressFill {
+  height: 100%;
+  width: 0%;
+  background: white;
+  border-radius: 12px;
+  transition: width 0.4s ease;
+}
